@@ -4,6 +4,9 @@
 
 Yoghurt is a music player for Android that plays the audio files already on your phone. It is built natively with Kotlin and Jetpack Compose. It needs no account and does not request internet access.
 
+<p align="center">
+  <img src="docs/screenshots/icon.png" alt="Yoghurt App Icon" width="160">
+</p>
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/listen.jpg" width="200" alt="Listen screen"><br><b>Listen</b></td>
