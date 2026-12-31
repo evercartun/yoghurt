@@ -11,6 +11,8 @@ import com.yoghurt.player.data.repository.MediaStoreMusicRepository
 import com.yoghurt.player.domain.repository.MusicRepository
 
 class YoghurtApplication : Application() {
+    /** Set by the playback service so the system equalizer can attach to it. */
+    var audioSessionId = 0
     val settingsStore by lazy { SettingsStore(this) }
     val userRepository by lazy {
         UserRepository(Room.databaseBuilder(this, YoghurtDatabase::class.java, "yoghurt.db").build().dao())

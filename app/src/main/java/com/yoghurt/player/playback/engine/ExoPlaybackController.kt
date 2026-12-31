@@ -55,7 +55,8 @@ class ExoPlaybackController(context: Context) : PlaybackController {
 
     private fun songOf(item: MediaItem) = known[item.mediaId] ?: Song(
         item.mediaId.toLong(), item.mediaMetadata.title?.toString().orEmpty(),
-        item.mediaMetadata.artist?.toString().orEmpty(), "", 0, 0, 0, 0, ""
+        item.mediaMetadata.artist?.toString().orEmpty(), item.mediaMetadata.albumTitle?.toString().orEmpty(),
+        item.mediaMetadata.artworkUri?.lastPathSegment?.toLongOrNull() ?: 0, 0, 0, 0, ""
     )
 
     private fun publish() {
@@ -70,7 +71,11 @@ class ExoPlaybackController(context: Context) : PlaybackController {
         }
         val error: PlaybackException? = player.playerError
         _state.value = PlayerState(
-            current = queue.find { it.index == player.currentMediaItemIndex },
+            current = queue.find { it.index == player.currentMediaItemIndex }?.let {
+                // After the app restarts, the length is only known by the player.
+                if (it.song.durationMs > 0) it
+                else it.copy(song = it.song.copy(durationMs = player.duration.coerceAtLeast(0)))
+            },
             queue = queue,
             isPlaying = player.isPlaying,
             positionMs = player.currentPosition,
@@ -111,6 +116,7 @@ class ExoPlaybackController(context: Context) : PlaybackController {
     override fun previous() = withPlayer { seekToPrevious() }
     override fun seekTo(ms: Long) = withPlayer { seekTo(ms) }
     override fun jumpTo(index: Int) = withPlayer { seekToDefaultPosition(index); if (!isPlaying) togglePlayback() }
+    override fun move(from: Int, to: Int) = withPlayer { moveMediaItem(from, to) }
     override fun toggleShuffle() = withPlayer { shuffleModeEnabled = !shuffleModeEnabled }
     override fun cycleRepeat() = withPlayer {
         repeatMode = when (repeatMode) {

@@ -3,6 +3,7 @@ package com.yoghurt.player.playback.service
 import android.app.PendingIntent
 import android.content.ContentUris
 import android.content.Intent
+import android.media.AudioManager
 import android.provider.MediaStore
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -30,6 +31,9 @@ class PlaybackService : MediaSessionService() {
                 .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
             .setHandleAudioBecomingNoisy(true)
             .build()
+        val audioSessionId = getSystemService(AudioManager::class.java).generateAudioSessionId()
+        player.audioSessionId = audioSessionId
+        (application as YoghurtApplication).audioSessionId = audioSessionId
         val repository = (application as YoghurtApplication).userRepository
         player.addListener(object : Player.Listener {
             private var counted = false

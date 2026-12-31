@@ -1,10 +1,7 @@
 package com.yoghurt.player
 
-import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yoghurt.player.data.datastore.AppSettings
@@ -26,12 +23,7 @@ class MainActivity : ComponentActivity() {
                 ThemeChoice.LIGHT -> false
                 ThemeChoice.DARK -> true
             }
-            // Keeps status bar icons readable when the app theme differs from the phone's.
-            LaunchedEffect(dark) {
-                val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
-                enableEdgeToEdge(bars, bars)
-            }
-            YoghurtTheme(dark) { AppShell(app.player) }
+            YoghurtTheme(dark) { AppShell(app.player, dark) }
         }
     }
 }

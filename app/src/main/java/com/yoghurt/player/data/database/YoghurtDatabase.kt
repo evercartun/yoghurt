@@ -19,7 +19,7 @@ interface UserDao {
     @Query("SELECT * FROM EntryRow ORDER BY addedAt") fun entries(): Flow<List<EntryRow>>
     @Query("SELECT * FROM FavouriteRow") fun favourites(): Flow<List<FavouriteRow>>
     @Query("SELECT * FROM StatRow") fun stats(): Flow<List<StatRow>>
-    @Insert suspend fun create(row: PlaylistRow)
+    @Insert suspend fun create(row: PlaylistRow): Long
     @Query("UPDATE PlaylistRow SET name = :name WHERE id = :id") suspend fun rename(id: Long, name: String)
     @Query("DELETE FROM PlaylistRow WHERE id = :id") suspend fun delete(id: Long)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun add(row: EntryRow)

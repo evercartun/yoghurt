@@ -12,7 +12,7 @@ class UserRepository(private val dao: UserDao) {
             stats.map { PlayStat(it.songId, it.count, it.lastPlayed) }
         )
     }
-    suspend fun create(name: String) = dao.create(PlaylistRow(name = name))
+    suspend fun create(name: String): Long = dao.create(PlaylistRow(name = name))
     suspend fun rename(id: Long, name: String) = dao.rename(id, name)
     suspend fun delete(id: Long) = dao.delete(id)
     suspend fun add(id: Long, songId: Long) = dao.add(EntryRow(id, songId, System.currentTimeMillis()))

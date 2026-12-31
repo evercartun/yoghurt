@@ -22,6 +22,7 @@ interface PlaybackController {
     fun previous()
     fun seekTo(ms: Long)
     fun jumpTo(index: Int)
+    fun move(from: Int, to: Int)
     fun toggleShuffle()
     fun cycleRepeat()
 }
