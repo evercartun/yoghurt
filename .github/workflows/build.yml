@@ -1,4 +1,3 @@
-
 name: Yoghurt Player Android Build
 
 on:
@@ -9,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -33,10 +32,24 @@ jobs:
           chmod +x gradlew
           ./gradlew test assembleDebug
 
-      - name: Upload APK
+      - name: Prepare APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Yoghurt.apk
+
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Yoghurt-Player-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: yoghurt-player-apk
+          path: Yoghurt.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Yoghurt Player - Latest Release
+          files: Yoghurt.apk
+          make_latest: true
+          fail_on_unmatched_files: true
